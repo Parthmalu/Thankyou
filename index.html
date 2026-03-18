@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Thank You Isha ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      color: #fff;
+      background: radial-gradient(circle at top, #ff9a9e 0, #fad0c4 30%, #fbc2eb 60%, #a18cd1 100%);
+      overflow-x: hidden;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 10% 20%, rgba(255,255,255,0.25) 0, transparent 50%),
+        radial-gradient(circle at 90% 80%, rgba(255,255,255,0.2) 0, transparent 55%);
+      pointer-events: none;
+      mix-blend-mode: screen;
+      opacity: 0.7;
+    }
+
+    .container {
+      position: relative;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 40px 20px 60px;
+      z-index: 1;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .chip {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: 1px solid rgba(255,255,255,0.7);
+      background: rgba(0,0,0,0.15);
+      backdrop-filter: blur(12px);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 5vw, 3.3rem);
+      line-height: 1.15;
+      margin-bottom: 10px;
+      text-shadow: 0 10px 25px rgba(0,0,0,0.35);
+    }
+
+    .subtitle {
+      font-size: 0.98rem;
+      max-width: 560px;
+      margin: 0 auto;
+      opacity: 0.9;
+    }
+
+    .heart-line {
+      margin: 22px auto 0;
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+
+    .glass-card {
+      margin-top: 35px;
+      border-radius: 22px;
+      padding: 28px 24px;
+      background: rgba(0, 0, 0, 0.22);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,0.35);
+      box-shadow: 0 18px 45px rgba(0,0,0,0.4);
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .glass-card {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .message-title {
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+    }
+
+    .message-body {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      opacity: 0.95;
+      white-space: pre-line;
+    }
+
+    .highlight {
+      color: #ffeaa7;
+      font-weight: 600;
+    }
+
+    .signature {
+      margin-top: 16px;
+      font-size: 0.95rem;
+      opacity: 0.9;
+    }
+
+    .signature span {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.9rem;
+      opacity: 0.85;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      border: 1px solid rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(10px);
+      white-space: nowrap;
+    }
+
+    .right-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      justify-content: space-between;
+    }
+
+    .song-card {
+      border-radius: 18px;
+      padding: 14px 16px 18px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.16), rgba(0,0,0,0.23));
+      border: 1px solid rgba(255,255,255,0.35);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .song-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      opacity: 0.85;
+      margin-bottom: 4px;
+    }
+
+    .song-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .song-caption {
+      font-size: 0.82rem;
+      opacity: 0.9;
+      margin-bottom: 10px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: #fff;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff9966, #ff5e62);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    }
+
+    .btn-secondary {
+      background: rgba(0,0,0,0.45);
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px dashed rgba(255,255,255,0.5);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px) scale(1.02);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.5);
+    }
+
+    .btn span.icon {
+      font-size: 1rem;
+    }
+
+    .mood-card {
+      border-radius: 18px;
+      padding: 14px 16px 16px;
+      border: 1px dashed rgba(255,255,255,0.45);
+      background: rgba(0,0,0,0.25);
+      font-size: 0.82rem;
+      line-height: 1.6;
+    }
+
+    .mood-meters {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 0.78rem;
+    }
+
+    .meter-label {
+      opacity: 0.8;
+      margin-bottom: 2px;
+    }
+
+    .meter {
+      position: relative;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.2);
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      position: absolute;
+      inset: 0;
+      transform-origin: left;
+      transform: scaleX(1);
+      border-radius: inherit;
+    }
+
+    .meter-fill.gratitude {
+      background: linear-gradient(90deg, #ffeaa7, #fdcb6e);
+      transform: scaleX(1);
+    }
+
+    .meter-fill.respect {
+      background: linear-gradient(90deg, #74b9ff, #a29bfe);
+      transform: scaleX(0.95);
+    }
+
+    .meter-fill.chaos {
+      background: linear-gradient(90deg, #ff7675, #fd79a8);
+      transform: scaleX(0.7);
+    }
+
+    footer {
+      max-width: 1000px;
+      margin: 26px auto 0;
+      padding: 0 20px 40px;
+      font-size: 0.8rem;
+      opacity: 0.9;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .footer-note {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .floating-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .floating-hearts span {
+      position: absolute;
+      color: rgba(255,255,255,0.7);
+      font-size: 14px;
+      animation: floatUp 10s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-120vh) translateX(20px);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .glass-card {
+        padding: 22px 18px;
+      }
+      footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay"></div>
+
+  <div class="floating-hearts" aria-hidden="true"></div>
+
+  <div class="container">
+    <header>
+      <div class="chip">For my favourite senior from Insignia</div>
+      <h1>Thank you, Isha ✨</h1>
+      <p class="subtitle">
+        This page is for the person who somehow always had time for me, from Insignia chaos to random “I just need to talk” moments – my <span class="highlight">energy twin</span>.
+      </p>
+      <div class="heart-line">
+        <span>♡</span><span>♡</span><span>♡</span>
+      </div>
+    </header>
+
+    <main class="glass-card">
+      <section>
+        <h2 class="message-title">From your very grateful mentee</h2>
+        <p class="message-body">
+Isha,
+
+Thank you for everything you’ve done for me in Insignia – for guiding me, backing me, and making sure I never felt alone in the middle of it all.
+
+You weren’t just a senior on paper, you were the person I could message or call when I just needed to talk, rant, laugh, or untangle my thoughts. You always showed up, and that means more to me than you know.
+
+Somewhere between all the conversations, memes, and “okay but honestly…” talks, you became my energy twin – the person who just gets it without me having to over-explain.
+
+I feel genuinely lucky and grateful to be your mentee. A lot of the confidence I have today has your reassurance, your words, and your presence behind it.
+
+No matter where we go next, this will always be true: I’m really glad I had you as my senior, and even more glad that I got you as my person here.
+
+With a very full heart,
+<span class="highlight">Your very thankful mentee</span>
+        </p>
+
+        <div class="pill-row">
+          <div class="pill">Energy twin certified ⚡</div>
+          <div class="pill">Insignia partner-in-crime</div>
+          <div class="pill">Best “I need to talk” reply</div>
+          <div class="pill">Mentee forever, low-key</div>
+        </div>
+
+        <div class="signature">
+          Made with a lot of gratitude,
+          <span>and a mentee who’s very proud to have you.</span>
+        </div>
+      </section>
+
+      <aside class="right-panel">
+        <div class="song-card">
+          <div class="song-label">Our song for this page</div>
+          <div class="song-title">A small musical thank you</div>
+          <p class="song-caption">
+            Hit play, then read the message again. That’s exactly how my gratitude for you sounds in my head.
+          </p>
+          <div class="btn-row">
+            <!-- Replace the href below with your actual song link (Spotify, YouTube, etc.) -->
+            <a class="btn btn-primary" href="https://www.youtube.com/watch?v=RgKAFK5djSk&list=RDRgKAFK5djSk&start_radio=1" target="_blank" rel="noopener">
+              <span class="icon">▶️</span>
+              <span>Play the song</span>
+            </a>
+            <button class="btn btn-secondary" onclick="replayMessage()">
+              <span class="icon">💌</span>
+              <span>Replay the thank you</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="mood-card">
+          <strong>Current mood dashboard:</strong>
+          <div class="mood-meters">
+            <div>
+              <div class="meter-label">Gratitude for you</div>
+              <div class="meter">
+                <div class="meter-fill gratitude"></div>
+              </div>
+            </div>
+            <div>
+              <div class="meter-label">Energy twin feels</div>
+              <div class="meter">
+                <div class="meter-fill respect"></div>
+              </div>
+            </div>
+            <div>
+              <div class="meter-label">How much I’ll miss this</div>
+              <div class="meter">
+                <div class="meter-fill chaos"></div>
+              </div>
+            </div>
+          </div>
+          <p style="margin-top:10px;">
+            In summary: very grateful, very attached, and slightly in denial that this phase is ending.
+          </p>
+          <div class="btn-row" style="margin-top:10px;">
+            <button class="btn btn-ghost" onclick="showToast()">
+              <span class="icon">⭐</span>
+              <span>For future juniors</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <footer>
+    <div class="footer-note">
+      <span>💫</span>
+      <span>This page will always be here as proof that you made my time in Insignia and college so much better.</span>
+    </div>
+    <div class="footer-note">
+      <span>Built with HTML, CSS &amp; a ridiculously grateful mentee.</span>
+    </div>
+  </footer>
+
+  <script>
+    // Floating hearts
+    const heartsContainer = document.querySelector(".floating-hearts");
+    const heartChars = ["♡", "♥", "💫", "✨"];
+    for (let i = 0; i < 18; i++) {
+      const span = document.createElement("span");
+      span.textContent = heartChars[i % heartChars.length];
+      span.style.left = Math.random() * 100 + "vw";
+      span.style.bottom = Math.random() * -40 + "vh";
+      span.style.animationDelay = (Math.random() * 10).toFixed(2) + "s";
+      span.style.animationDuration = (8 + Math.random() * 6).toFixed(2) + "s";
+      span.style.fontSize = 10 + Math.random() * 18 + "px";
+      heartsContainer.appendChild(span);
+    }
+
+    // Simple "replay message" effect: scroll to top and add a tiny pulse
+    function replayMessage() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      const card = document.querySelector(".glass-card");
+      card.style.transition = "transform 0.2s ease, box-shadow 0.2s ease";
+      card.style.transform = "scale(1.01)";
+      card.style.boxShadow = "0 22px 55px rgba(0,0,0,0.6)";
+      setTimeout(() => {
+        card.style.transform = "";
+        card.style.boxShadow = "";
+      }, 350);
+    }
+
+    // Tiny toast for the "future juniors" button
+    function showToast() {
+      if (document.querySelector(".mini-toast")) return;
+      const toast = document.createElement("div");
+      toast.className = "mini-toast";
+      toast.textContent = "One day, I hope I can be this kind of senior for someone else. 💛";
+      Object.assign(toast.style, {
+        position: "fixed",
+        left: "50%",
+        bottom: "24px",
+        transform: "translateX(-50%)",
+        background: "rgba(0,0,0,0.8)",
+        color: "#fff",
+        padding: "10px 16px",
+        borderRadius: "999px",
+        fontSize: "0.8rem",
+        boxShadow: "0 10px 24px rgba(0,0,0,0.6)",
+        zIndex: 10,
+        opacity: 0,
+        transition: "opacity 0.3s ease, transform 0.3s ease"
+      });
+      document.body.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.style.opacity = 1;
+        toast.style.transform = "translateX(-50%) translateY(-4px)";
+      });
+      setTimeout(() => {
+        toast.style.opacity = 0;
+        toast.style.transform = "translateX(-50%) translateY(4px)";
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+  </script>
+</body>
+</html>
